@@ -1,7 +1,33 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Braces, Check, Mail, Menu, X, ExternalLink, MapPin, Send } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Braces, Check, Download, Mail, Menu, X, ExternalLink, MapPin, Send } from 'lucide-react'
 import { projects } from './data/projects.js'
 import profileImage from '../photo_2026-12-07_18-05-25.jpg'
+
+function BrandIcon({ name, size = 18 }) {
+  if (name === 'whatsapp') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.79 11.79 0 0 0 12.08 0C5.56 0 .25 5.31.25 11.84c0 2.09.55 4.13 1.58 5.92L.13 24l6.39-1.68a11.8 11.8 0 0 0 5.55 1.41h.01c6.52 0 11.83-5.31 11.83-11.84 0-3.16-1.23-6.13-3.39-8.41Zm-8.44 18.2h-.01a9.82 9.82 0 0 1-5-1.37l-.36-.21-3.79 1 1.01-3.69-.24-.38A9.79 9.79 0 0 1 2.18 11.84a9.88 9.88 0 0 1 9.89-9.88 9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.82-9.88 9.82Zm5.42-7.36c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48a8.94 8.94 0 0 1-1.65-2.05c-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+      </svg>
+    )
+  }
+
+  if (name === 'x') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.39L6.45 22H3.33l7.26-8.3L2.8 2h6.4l4.42 5.84L18.9 2Zm-1.1 17.84h1.72L8.3 4.05H6.46l11.34 15.79Z" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M12 2.5c-5.2 0-8.5 3.25-8.5 7.75 0 3.3 1.25 4.45 2.75 5.45.75.5 1.55.75 2.35.95.55.14.95.45 1.05.95.15.7.95 1.15 2.35 1.15s2.2-.45 2.35-1.15c.1-.5.5-.81 1.05-.95.8-.2 1.6-.45 2.35-.95 1.5-1 2.75-2.15 2.75-5.45C20.5 5.75 17.2 2.5 12 2.5Z" fill="currentColor" fillOpacity=".08" />
+      <path d="M8.5 11.25c.9-.75 1.55-1.35 2.2-1.35.5 0 .95.35 1.3.35.35 0 .8-.35 1.3-.35.65 0 1.3.6 2.2 1.35" />
+      <circle cx="9.15" cy="8.9" r=".55" fill="currentColor" stroke="none" /><circle cx="14.85" cy="8.9" r=".55" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
 
 const profile = {
   name: 'Oguntade Charles',
@@ -9,16 +35,19 @@ const profile = {
   location: 'Nigeria',
   email: 'oguntadecharles116@gmail.com',
   image: profileImage,
-  whatsapp: '07080381642',
+  whatsapp: 'https://wa.me/2347080381642',
   linkedin: '',
   github: 'https://github.com/luwacharles',
+  cv: '/Oguntade-Charles-CV.pdf',
+  twitter: 'https://x.com/chancethebadguy?s=11',
+  snapchat: 'https://snapchat.com/t/MGNw9lRb',
 }
 
 const skillGroups = [
   { title: 'Frontend Development', items: ['HTML', 'CSS', 'JavaScript', 'React'] },
-  { title: 'Backend Development', items: ['Add backend technologies'] },
-  { title: 'Databases', items: ['Add database technologies'] },
-  { title: 'Programming Languages', items: ['JavaScript', 'Add languages'] },
+  { title: 'Backend Development', items: ['Cloudflare Workers', 'Cloudflare Environment'] },
+  { title: 'Databases', items: ['Cloudflare D1', 'MySQL'] },
+  { title: 'Programming Languages', items: ['JavaScript'] },
   { title: 'Development Tools', items: ['Git', 'GitHub', 'VS Code'] },
   { title: 'Design Tools', items: ['Canva', 'CorelDRAW'] },
 ]
@@ -124,6 +153,7 @@ function App() {
               <div className="hero-actions">
                 <button className="button primary" onClick={() => scrollTo('#work')}>Explore My Work <ArrowDown size={17} /></button>
                 <button className="button secondary" onClick={() => scrollTo('#contact')}>Get In Touch <ArrowUpRight size={17} /></button>
+                <a className="button cv-button" href={profile.cv} download="Oguntade-Charles-CV.pdf">Download CV <Download size={17} /></a>
               </div>
             </div>
             <div className="portrait-wrap reveal">
@@ -242,6 +272,9 @@ function App() {
                   <a href={`mailto:${profile.email}`}><Mail size={18} /><span><small>Email</small>{profile.email}</span></a>
                   {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer"><ExternalLink size={18} /><span><small>LinkedIn</small>View profile</span></a>}
                   {profile.github && <a href={profile.github} target="_blank" rel="noreferrer"><Braces size={18} /><span><small>GitHub</small>View repositories</span></a>}
+                  {profile.whatsapp && <a href={profile.whatsapp} target="_blank" rel="noreferrer"><BrandIcon name="whatsapp" /><span><small>WhatsApp</small>Chat now</span></a>}
+                  {profile.twitter && <a href={profile.twitter} target="_blank" rel="noreferrer"><BrandIcon name="x" /><span><small>Twitter / X</small>Follow me</span></a>}
+                  {profile.snapchat && <a href={profile.snapchat} target="_blank" rel="noreferrer"><BrandIcon name="snapchat" /><span><small>Snapchat</small>Add me</span></a>}
                 </div>
               </div>
               <form className="contact-form reveal" onSubmit={handleSubmit}>

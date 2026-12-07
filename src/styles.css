@@ -33,6 +33,8 @@ button { cursor:pointer; }
 .button.primary:hover { background:#dcff80; transform:translateY(-3px); box-shadow:0 14px 40px rgba(201,255,56,.16); }
 .button.secondary { background:rgba(10,11,13,.7); color:white; }
 .button.secondary:hover { border-color:#777c83; transform:translateY(-3px); }
+.button.cv-button { background:transparent; color:var(--lime); border-color:rgba(201,255,56,.55); text-decoration:none; }
+.button.cv-button:hover { background:var(--lime); color:#090a0c; border-color:var(--lime); transform:translateY(-3px); box-shadow:0 14px 40px rgba(201,255,56,.14); }
 .portrait-wrap { height:530px; position:relative; display:flex; align-items:center; justify-content:center; }
 .portrait-card { height:470px; width:min(390px,85%); border:1px solid #31353a; position:relative; background:linear-gradient(145deg,#181b20,#0c0d10); box-shadow:30px 30px 0 rgba(255,255,255,.015); }
 .portrait-card:before { content:''; position:absolute; inset:-16px 16px 16px -16px; border:1px solid #353941; border-right:0; border-bottom:0; }
